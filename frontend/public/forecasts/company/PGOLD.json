@@ -2,11 +2,11 @@
   "symbol": "PGOLD",
   "name": "Puregold Price Club, Inc.",
   "sector": "Services",
-  "previousClose": 39.6,
-  "predictedClose": 39.629196225861264,
-  "pesoChange": 0.029196225861262803,
-  "pctChange": 0.07372784308399698,
-  "direction": "bullish",
+  "previousClose": 40.45,
+  "predictedClose": 40.38795802004482,
+  "pesoChange": -0.06204197995518257,
+  "pctChange": -0.15337943128598902,
+  "direction": "bearish",
   "model": "ARIMA",
   "metrics": {
     "lag_reg": {
@@ -35,9 +35,9 @@
     }
   },
   "nextClose": {
-    "lag": 39.60106183635228,
-    "arima": 39.629196225861264,
-    "lstm": 39.640334455607096
+    "lag": 40.45106183635228,
+    "arima": 40.38795802004482,
+    "lstm": 40.43395849953337
   },
   "ohlcv": [
     {
@@ -13551,6 +13551,14 @@
       "low": 39.6,
       "close": 39.6,
       "volume": 2586400.0
+    },
+    {
+      "date": "2026-12-01",
+      "open": 39.8,
+      "high": 40.7,
+      "low": 39.6,
+      "close": 40.45,
+      "volume": 2600400.0
     }
   ],
   "backtestDates": [
@@ -13975,7 +13983,8 @@
     "2026-11-24",
     "2026-11-25",
     "2026-11-26",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-12-01"
   ],
   "productionBacktestActual": [
     39.85,
@@ -14025,7 +14034,8 @@
     39.8,
     39.85,
     40.0,
-    39.6
+    39.6,
+    40.45
   ],
   "productionBacktestByModel": {
     "Lag-Informed Regression": [
@@ -14076,7 +14086,8 @@
       39.75106183635228,
       39.801061836352275,
       39.85106183635228,
-      40.00106183635228
+      40.00106183635228,
+      39.60106183635228
     ],
     "ARIMA": [
       40.0,
@@ -14126,7 +14137,8 @@
       39.75,
       39.79635047176734,
       39.846350471767344,
-      39.98905141530203
+      39.98905141530203,
+      39.629196225861264
     ],
     "LSTM": [
       40.03058535464923,
@@ -14176,7 +14188,8 @@
       39.783130263451156,
       39.82390757924174,
       39.86984925678708,
-      40.01252049134887
+      40.01252049134887,
+      39.640334455607096
     ],
     "Naive baseline": [
       40.0,
@@ -14226,7 +14239,8 @@
       39.75,
       39.8,
       39.85,
-      40.0
+      40.0,
+      39.6
     ]
   },
   "productionBacktestProvenance": [
@@ -17349,11 +17363,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "PGOLD",
+      "originDate": "2026-11-27",
+      "targetDate": "2026-12-01",
+      "actualClose": 40.45,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-1f62eb56b2b1614581d23b0b4163f99cf18ef7c604cd7d546edbb8651b215060",
+          "method": "lag_reg",
+          "prediction": 39.60106183635228,
+          "error": -0.8489381636477233,
+          "modelVersion": "backend-from-scratch-v1:f1074a8f199f69c6dab9f48e6532992172d7e3faa2b6ab2c6869ddf666d44b62",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:38.823944+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-cbe9df2b62dcc0294244a9d795ccc3e4117b49b98a1d747dac99e13d3788a1dd",
+          "method": "arima",
+          "prediction": 39.629196225861264,
+          "error": -0.8208037741387386,
+          "modelVersion": "backend-from-scratch-v1:ab1bb5a3ea4102c3ae2557ede179c03635d6c07c0c0486c6c55896efa82307a4",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:38.823944+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-c7c73e3ac45953c2338b3e0d605a681fd753fdcbeac64244916d14d1d68bb124",
+          "method": "lstm",
+          "prediction": 39.640334455607096,
+          "error": -0.8096655443929066,
+          "modelVersion": "backend-from-scratch-v1:69c7631800a35b9775b756f37b937c2d7385c9759e1e864db8d1cb3eabdcf878",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:38.823944+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-e955d0138113c7eab5c5c0a722c8407abeeee14586eb9dc8f3e82d71f3c2f9b7",
+          "method": "naive",
+          "prediction": 39.6,
+          "error": -0.8500000000000014,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:38.823944+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-01",
-  "dataAsOf": "2026-11-27",
-  "inferenceAt": "2026-11-27T16:02:38.823944+08:00",
+  "forecastDate": "2026-12-02",
+  "dataAsOf": "2026-12-01",
+  "inferenceAt": "2026-12-01T16:02:41.635995+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",

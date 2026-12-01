@@ -2,8 +2,8 @@
   "symbol": "SCC",
   "name": "Semirara Mining and Power Corporation",
   "sector": "Mining and Oil",
-  "previousClose": 8.87,
-  "predictedClose": 8.87,
+  "previousClose": 8.9,
+  "predictedClose": 8.9,
   "pesoChange": 0.0,
   "pctChange": 0.0,
   "direction": "bullish",
@@ -35,9 +35,9 @@
     }
   },
   "nextClose": {
-    "lag": 8.92404501397224,
-    "arima": 8.87,
-    "lstm": 8.869925222576772
+    "lag": 8.883857113682314,
+    "arima": 8.9,
+    "lstm": 8.899981491435378
   },
   "ohlcv": [
     {
@@ -13551,6 +13551,14 @@
       "low": 8.87,
       "close": 8.87,
       "volume": 15986000.0
+    },
+    {
+      "date": "2026-12-01",
+      "open": 8.91,
+      "high": 9.01,
+      "low": 8.66,
+      "close": 8.9,
+      "volume": 2752700.0
     }
   ],
   "backtestDates": [
@@ -13975,7 +13983,8 @@
     "2026-11-24",
     "2026-11-25",
     "2026-11-26",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-12-01"
   ],
   "productionBacktestActual": [
     17.24,
@@ -14025,7 +14034,8 @@
     8.92,
     8.87,
     8.92,
-    8.87
+    8.87,
+    8.9
   ],
   "productionBacktestByModel": {
     "Lag-Informed Regression": [
@@ -14076,7 +14086,8 @@
       8.46197865429749,
       9.05065056479312,
       8.922475043939292,
-      9.041150904811444
+      9.041150904811444,
+      8.92404501397224
     ],
     "ARIMA": [
       17.5,
@@ -14126,7 +14137,8 @@
       8.42,
       8.92,
       8.87,
-      8.92
+      8.92,
+      8.87
     ],
     "LSTM": [
       17.49861832574737,
@@ -14176,7 +14188,8 @@
       8.409461693105769,
       8.917236513455578,
       8.869325817060487,
-      8.920293181592392
+      8.920293181592392,
+      8.869925222576772
     ],
     "Naive baseline": [
       17.5,
@@ -14226,7 +14239,8 @@
       8.42,
       8.92,
       8.87,
-      8.92
+      8.92,
+      8.87
     ]
   },
   "productionBacktestProvenance": [
@@ -17349,11 +17363,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "SCC",
+      "originDate": "2026-11-27",
+      "targetDate": "2026-12-01",
+      "actualClose": 8.9,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-f2aaf0e746afdf738ef80d98d53a5f2ef8a536d3f200e144a1802f0b4c8cde96",
+          "method": "lag_reg",
+          "prediction": 8.92404501397224,
+          "error": 0.02404501397223946,
+          "modelVersion": "backend-from-scratch-v1:bcbae9c6bcedf42ad1f1f6954632f8ec288143b768b583f0f8ed39033c344e94",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:39.075598+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-85e87d3af3517dd12b147c880dd2f7f34d3352015df103f624eda4a889f3d766",
+          "method": "arima",
+          "prediction": 8.87,
+          "error": -0.030000000000001137,
+          "modelVersion": "backend-from-scratch-v1:b45efe2428a89fca7f9d467bdb360edacc9df563ec655463c36f60439ac824f0",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:39.075598+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-a38378444284088cceaf2281d0c56d13e5cf2f73014f0f39a52fd7905a270eac",
+          "method": "lstm",
+          "prediction": 8.869925222576772,
+          "error": -0.030074777423228838,
+          "modelVersion": "backend-from-scratch-v1:a93b77ee89b04fc9f28da7ebeeb81f385e517221c4927f00097f6895277c27fb",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:39.075598+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-4b8ae49bd0354ad8a7179649de87fdb6d1b471afd46f6f7ca9c0fd1dae7f7f34",
+          "method": "naive",
+          "prediction": 8.87,
+          "error": -0.030000000000001137,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:39.075598+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-01",
-  "dataAsOf": "2026-11-27",
-  "inferenceAt": "2026-11-27T16:02:39.075598+08:00",
+  "forecastDate": "2026-12-02",
+  "dataAsOf": "2026-12-01",
+  "inferenceAt": "2026-12-01T16:02:41.866476+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",

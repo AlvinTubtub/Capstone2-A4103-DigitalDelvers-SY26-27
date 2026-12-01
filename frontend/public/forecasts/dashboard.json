@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-27T16:02:40.080005+08:00",
-  "forecastDate": "2026-12-01",
-  "lastRunAt": "2026-11-27T16:02:40.080005+08:00",
+  "generatedAt": "2026-12-01T16:02:42.790600+08:00",
+  "forecastDate": "2026-12-02",
+  "lastRunAt": "2026-12-01T16:02:42.790600+08:00",
   "status": "complete",
   "totalCompanies": 15,
   "missingCompanies": [],
@@ -28,30 +28,30 @@
     }
   ],
   "marketSummary": {
-    "gainers": 3,
-    "losers": 8,
+    "gainers": 2,
+    "losers": 9,
     "unchanged": 4
   },
   "topGainer": {
-    "symbol": "MER",
-    "name": "Manila Electric Company",
-    "sector": "Industrial",
-    "latestClose": 395.2,
-    "predictedClose": 396.0139019300398,
-    "pctChange": 0.20594684464570676,
+    "symbol": "ICT",
+    "name": "International Container Terminal Services, Inc.",
+    "sector": "Services",
+    "latestClose": 760.0,
+    "predictedClose": 775.270327448523,
+    "pctChange": 2.0092536116477566,
     "direction": "bullish",
-    "bestModel": "Lag-Informed Regression",
-    "forecastDate": "2026-12-01"
+    "bestModel": "LSTM",
+    "forecastDate": "2026-12-02"
   },
   "topLoser": {
     "symbol": "SMPH",
     "name": "SM Prime Holdings, Inc.",
     "sector": "Property",
-    "latestClose": 16.96,
-    "predictedClose": 16.837545864795946,
-    "pctChange": -0.7220173066276847,
+    "latestClose": 17.1,
+    "predictedClose": 16.979115138725202,
+    "pctChange": -0.7069290133029195,
     "direction": "bearish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-01"
+    "forecastDate": "2026-12-02"
   }
 }

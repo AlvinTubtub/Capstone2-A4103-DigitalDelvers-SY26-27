@@ -2,8 +2,8 @@
   "symbol": "JFC",
   "name": "Jollibee Foods Corporation",
   "sector": "Industrial",
-  "previousClose": 147.0,
-  "predictedClose": 147.0,
+  "previousClose": 147.1,
+  "predictedClose": 147.1,
   "pesoChange": 0.0,
   "pctChange": 0.0,
   "direction": "bullish",
@@ -35,9 +35,9 @@
     }
   },
   "nextClose": {
-    "lag": 146.97720174890694,
-    "arima": 147.0,
-    "lstm": 146.895328329482
+    "lag": 147.07720174890693,
+    "arima": 147.1,
+    "lstm": 147.00558388328997
   },
   "ohlcv": [
     {
@@ -13551,6 +13551,14 @@
       "low": 142.0,
       "close": 147.0,
       "volume": 512290.0
+    },
+    {
+      "date": "2026-12-01",
+      "open": 146.7,
+      "high": 150.0,
+      "low": 142.6,
+      "close": 147.1,
+      "volume": 454520.0
     }
   ],
   "backtestDates": [
@@ -13975,7 +13983,8 @@
     "2026-11-24",
     "2026-11-25",
     "2026-11-26",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-12-01"
   ],
   "productionBacktestActual": [
     147.9,
@@ -14025,7 +14034,8 @@
     148.2,
     147.2,
     142.0,
-    147.0
+    147.0,
+    147.1
   ],
   "productionBacktestByModel": {
     "Lag-Informed Regression": [
@@ -14076,7 +14086,8 @@
       148.57720174890693,
       148.17720174890692,
       147.17720174890692,
-      141.97720174890694
+      141.97720174890694,
+      146.97720174890694
     ],
     "ARIMA": [
       147.5,
@@ -14126,7 +14137,8 @@
       148.6,
       148.2,
       147.2,
-      142.0
+      142.0,
+      147.0
     ],
     "LSTM": [
       147.3562513744611,
@@ -14176,7 +14188,8 @@
       148.48049055240244,
       148.08253039715288,
       147.07648214638522,
-      141.85431245713264
+      141.85431245713264,
+      146.895328329482
     ],
     "Naive baseline": [
       147.5,
@@ -14226,7 +14239,8 @@
       148.6,
       148.2,
       147.2,
-      142.0
+      142.0,
+      147.0
     ]
   },
   "productionBacktestProvenance": [
@@ -17349,11 +17363,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "JFC",
+      "originDate": "2026-11-27",
+      "targetDate": "2026-12-01",
+      "actualClose": 147.1,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-d6aeea7ace566bd7f05c71eebda14e71ab15ac80bd0003d961196ae923edf1c4",
+          "method": "lag_reg",
+          "prediction": 146.97720174890694,
+          "error": -0.12279825109305875,
+          "modelVersion": "backend-from-scratch-v1:dcaaaa2007c782321eec7431af0092befe47d9d8fc21081c9ef2e79dd64cfe76",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:37.548071+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-ac02e87b2b5909964f3df1190b6ee43ae516e696b159a02a2d1cec9d052273ab",
+          "method": "arima",
+          "prediction": 147.0,
+          "error": -0.09999999999999432,
+          "modelVersion": "backend-from-scratch-v1:2d8b64c392ba37c74286fead7bbf002110aa3b6fb6756ce2712d177b2e3273a5",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:37.548071+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-ab4cf378cb0d6ad66539503b4a0d8fddbc869057e8008d372d1296f35bcab31f",
+          "method": "lstm",
+          "prediction": 146.895328329482,
+          "error": -0.20467167051799606,
+          "modelVersion": "backend-from-scratch-v1:188d731f791b596fffecc250dc318d4eb16623eaba188c6cdd5b01cef99e4ceb",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:37.548071+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-9811f29c885306bd5d8cb718191fc92cba5c5a83bbb871eeb6350a2f49d1ee67",
+          "method": "naive",
+          "prediction": 147.0,
+          "error": -0.09999999999999432,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-11-27T16:02:37.548071+08:00",
+          "observedAt": "2026-12-01T16:02:35.985199+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-01",
-  "dataAsOf": "2026-11-27",
-  "inferenceAt": "2026-11-27T16:02:37.548071+08:00",
+  "forecastDate": "2026-12-02",
+  "dataAsOf": "2026-12-01",
+  "inferenceAt": "2026-12-01T16:02:40.454735+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",
