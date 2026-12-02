@@ -3,9 +3,9 @@
   "name": "Nickel Asia Corporation",
   "sector": "Mining and Oil",
   "previousClose": 3.51,
-  "predictedClose": 3.5058418029279035,
-  "pesoChange": -0.0041581970720963035,
-  "pctChange": -0.11846715305117675,
+  "predictedClose": 3.5076621497403146,
+  "pesoChange": -0.002337850259685137,
+  "pctChange": -0.06660542050385006,
   "direction": "bearish",
   "model": "ARIMA",
   "metrics": {
@@ -36,8 +36,8 @@
   },
   "nextClose": {
     "lag": 3.5112304809494064,
-    "arima": 3.5058418029279035,
-    "lstm": 3.5076101066734546
+    "arima": 3.5076621497403146,
+    "lstm": 3.50887302568431
   },
   "ohlcv": [
     {
@@ -13559,6 +13559,14 @@
       "low": 3.4,
       "close": 3.51,
       "volume": 1621000.0
+    },
+    {
+      "date": "2026-12-02",
+      "open": 3.51,
+      "high": 3.57,
+      "low": 3.43,
+      "close": 3.51,
+      "volume": 1882000.0
     }
   ],
   "backtestDates": [
@@ -13984,7 +13992,8 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02"
   ],
   "productionBacktestActual": [
     4.56,
@@ -14035,6 +14044,7 @@
     3.34,
     3.35,
     3.4,
+    3.51,
     3.51
   ],
   "productionBacktestByModel": {
@@ -14087,7 +14097,8 @@
       3.3212304809494064,
       3.3412304809494064,
       3.3512304809494067,
-      3.4012304809494065
+      3.4012304809494065,
+      3.5112304809494064
     ],
     "ARIMA": [
       4.54,
@@ -14138,7 +14149,8 @@
       3.324602281849941,
       3.341949792049818,
       3.3507773582351477,
-      3.3988427151652867
+      3.3988427151652867,
+      3.5058418029279035
     ],
     "LSTM": [
       4.5422926396963845,
@@ -14189,7 +14201,8 @@
       3.321150963202806,
       3.3400575969740545,
       3.3497871583856735,
-      3.3990419744910856
+      3.3990419744910856,
+      3.5076101066734546
     ],
     "Naive baseline": [
       4.54,
@@ -14240,7 +14253,8 @@
       3.32,
       3.34,
       3.35,
-      3.4
+      3.4,
+      3.51
     ]
   },
   "productionBacktestProvenance": [
@@ -17428,11 +17442,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "NIKL",
+      "originDate": "2026-12-01",
+      "targetDate": "2026-12-02",
+      "actualClose": 3.51,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-09d79c37a2648c51901baa797bf7afd29afac2a34abecba00463e5d9dc29fc52",
+          "method": "lag_reg",
+          "prediction": 3.5112304809494064,
+          "error": 0.0012304809494065871,
+          "modelVersion": "backend-from-scratch-v1:07dbb58bec603e5b6005d0820e0c4cc267a3b53abb19cedd7a28877a2b526c3f",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-01T16:02:41.390590+08:00",
+          "observedAt": "2026-12-02T17:32:36.294288+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-a2eb585f59d98663e00a0d69b5fc58e79b8ef331b3ef66c5507797ad91eec079",
+          "method": "arima",
+          "prediction": 3.5058418029279035,
+          "error": -0.0041581970720963035,
+          "modelVersion": "backend-from-scratch-v1:13f112723d720f70a25e9d9bc1a1c049d15c4fa7852e6f6015c44f04856d4843",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-01T16:02:41.390590+08:00",
+          "observedAt": "2026-12-02T17:32:36.294288+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-b470e3ed2537bce857c23f0ac7d9eae351665648c8feedf74bc7a91ef9615c6c",
+          "method": "lstm",
+          "prediction": 3.5076101066734546,
+          "error": -0.002389893326545156,
+          "modelVersion": "backend-from-scratch-v1:6eab5f6c8532f96daaac89183166cb4d7fab9cff37a6add9526dcb1d7466e496",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-01T16:02:41.390590+08:00",
+          "observedAt": "2026-12-02T17:32:36.294288+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-c91db27c9f1e38865c133720172e004f7608dc584e5cf856e8a41a40590a317d",
+          "method": "naive",
+          "prediction": 3.51,
+          "error": 0.0,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-01T16:02:41.390590+08:00",
+          "observedAt": "2026-12-02T17:32:36.294288+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-02",
-  "dataAsOf": "2026-12-01",
-  "inferenceAt": "2026-12-01T16:02:41.390590+08:00",
+  "forecastDate": "2026-12-03",
+  "dataAsOf": "2026-12-02",
+  "inferenceAt": "2026-12-02T17:32:42.684660+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",

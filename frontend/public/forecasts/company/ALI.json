@@ -2,10 +2,10 @@
   "symbol": "ALI",
   "name": "Ayala Land, Inc.",
   "sector": "Property",
-  "previousClose": 12.76,
-  "predictedClose": 12.743048094940661,
+  "previousClose": 12.7,
+  "predictedClose": 12.683048094940661,
   "pesoChange": -0.0169519050593383,
-  "pctChange": -0.13285192052772965,
+  "pctChange": -0.1334795673963646,
   "direction": "bearish",
   "model": "Lag-Informed Regression",
   "metrics": {
@@ -35,9 +35,9 @@
     }
   },
   "nextClose": {
-    "lag": 12.743048094940661,
-    "arima": 12.76,
-    "lstm": 12.744414335696877
+    "lag": 12.683048094940661,
+    "arima": 12.7,
+    "lstm": 12.685005638862851
   },
   "ohlcv": [
     {
@@ -13559,6 +13559,14 @@
       "low": 12.62,
       "close": 12.76,
       "volume": 17393700.0
+    },
+    {
+      "date": "2026-12-02",
+      "open": 12.84,
+      "high": 12.86,
+      "low": 12.42,
+      "close": 12.7,
+      "volume": 14339200.0
     }
   ],
   "backtestDates": [
@@ -13984,7 +13992,8 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02"
   ],
   "productionBacktestActual": [
     15.12,
@@ -14035,7 +14044,8 @@
     13.66,
     13.22,
     12.76,
-    12.76
+    12.76,
+    12.7
   ],
   "productionBacktestByModel": {
     "Lag-Informed Regression": [
@@ -14087,6 +14097,7 @@
       13.683048094940661,
       13.643048094940662,
       13.203048094940662,
+      12.743048094940661,
       12.743048094940661
     ],
     "ARIMA": [
@@ -14138,6 +14149,7 @@
       13.7,
       13.66,
       13.22,
+      12.76,
       12.76
     ],
     "LSTM": [
@@ -14189,7 +14201,8 @@
       13.688854683765287,
       13.642692154738826,
       13.211329280093215,
-      12.752756516678652
+      12.752756516678652,
+      12.744414335696877
     ],
     "Naive baseline": [
       15.06,
@@ -14240,6 +14253,7 @@
       13.7,
       13.66,
       13.22,
+      12.76,
       12.76
     ]
   },
@@ -17428,11 +17442,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "ALI",
+      "originDate": "2026-12-01",
+      "targetDate": "2026-12-02",
+      "actualClose": 12.7,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-906f112485ce78a77627110fae7b2fb7c3081e10fdc8f48a8eda9c7566840eee",
+          "method": "lag_reg",
+          "prediction": 12.743048094940661,
+          "error": 0.043048094940662196,
+          "modelVersion": "backend-from-scratch-v1:7f166778a9d1c9e79770877987c1fbdce3a5e66ee729667e29876892740fa573",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-01T16:02:39.212861+08:00",
+          "observedAt": "2026-12-02T17:32:36.294288+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-d46e16d3dfb38b226f5bc24446861fc059f7e2f07694184952ba40b381b544a7",
+          "method": "arima",
+          "prediction": 12.76,
+          "error": 0.0600000000000005,
+          "modelVersion": "backend-from-scratch-v1:4b2a5b973c42b7daf7aeec5a2b501932fa956def491c3a2eeb0346210b1ac7f8",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-01T16:02:39.212861+08:00",
+          "observedAt": "2026-12-02T17:32:36.294288+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-46139a8b953e87c054f5ed61db207d64a494fc126233ca292b79dc5011788f0c",
+          "method": "lstm",
+          "prediction": 12.744414335696877,
+          "error": 0.04441433569687803,
+          "modelVersion": "backend-from-scratch-v1:230271500550676f8fbcaeb86c47b6b4258e8931e7ba0e6524f8184f42ef0fe5",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-01T16:02:39.212861+08:00",
+          "observedAt": "2026-12-02T17:32:36.294288+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-7ef3e1ac02aa1549a0d4f5645277580f07d728c3df341a8bcf9f44474f0400c8",
+          "method": "naive",
+          "prediction": 12.76,
+          "error": 0.0600000000000005,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-01T16:02:39.212861+08:00",
+          "observedAt": "2026-12-02T17:32:36.294288+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-02",
-  "dataAsOf": "2026-12-01",
-  "inferenceAt": "2026-12-01T16:02:39.212861+08:00",
+  "forecastDate": "2026-12-03",
+  "dataAsOf": "2026-12-02",
+  "inferenceAt": "2026-12-02T17:32:40.255384+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",
