@@ -3,165 +3,165 @@
     "symbol": "ALI",
     "name": "Ayala Land, Inc.",
     "sector": "Property",
-    "latestClose": 12.7,
-    "predictedClose": 12.683048094940661,
-    "pctChange": -0.1334795673963646,
+    "latestClose": 12.38,
+    "predictedClose": 12.363048094940662,
+    "pctChange": -0.1369297662305194,
     "direction": "bearish",
     "bestModel": "Lag-Informed Regression",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "APX",
     "name": "Apex Mining Co., Inc.",
     "sector": "Mining and Oil",
-    "latestClose": 16.36,
-    "predictedClose": 16.370709977955098,
-    "pctChange": 0.06546441292847517,
+    "latestClose": 16.26,
+    "predictedClose": 16.266954891289316,
+    "pctChange": 0.042773009159377005,
     "direction": "bullish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "BPI",
     "name": "Bank of the Philippine Islands",
     "sector": "Financials",
-    "latestClose": 100.0,
-    "predictedClose": 99.9518975589787,
-    "pctChange": -0.04810244102129957,
-    "direction": "bearish",
+    "latestClose": 98.5,
+    "predictedClose": 98.74032010938451,
+    "pctChange": 0.2439798064817387,
+    "direction": "bullish",
     "bestModel": "ARIMA",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "GLO",
     "name": "Globe Telecom, Inc.",
     "sector": "Services",
-    "latestClose": 1265.0,
-    "predictedClose": 1264.5768749326758,
-    "pctChange": -0.033448621922864484,
-    "direction": "bearish",
+    "latestClose": 1230.0,
+    "predictedClose": 1230.4747373947998,
+    "pctChange": 0.0385965361625879,
+    "direction": "bullish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "ICT",
     "name": "International Container Terminal Services, Inc.",
     "sector": "Services",
-    "latestClose": 762.0,
-    "predictedClose": 770.1272629125046,
-    "pctChange": 1.066569936024232,
-    "direction": "bullish",
+    "latestClose": 808.0,
+    "predictedClose": 805.133771875888,
+    "pctChange": -0.3547312034792095,
+    "direction": "bearish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "JFC",
     "name": "Jollibee Foods Corporation",
     "sector": "Industrial",
-    "latestClose": 150.0,
-    "predictedClose": 150.0,
+    "latestClose": 149.4,
+    "predictedClose": 149.4,
     "pctChange": 0.0,
     "direction": "bullish",
     "bestModel": "ARIMA",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "MBT",
     "name": "Metropolitan Bank & Trust Company",
     "sector": "Financials",
-    "latestClose": 62.0,
-    "predictedClose": 62.12317455739561,
-    "pctChange": 0.19866864096065737,
+    "latestClose": 62.25,
+    "predictedClose": 62.30586626657293,
+    "pctChange": 0.08974500654285503,
     "direction": "bullish",
     "bestModel": "ARIMA",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "MEG",
     "name": "Megaworld Corporation",
     "sector": "Property",
-    "latestClose": 2.02,
-    "predictedClose": 2.018844472204872,
-    "pctChange": -0.057204346293457525,
+    "latestClose": 1.96,
+    "predictedClose": 1.958844472204872,
+    "pctChange": -0.058955499751431835,
     "direction": "bearish",
     "bestModel": "Lag-Informed Regression",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "MER",
     "name": "Manila Electric Company",
     "sector": "Industrial",
-    "latestClose": 444.0,
-    "predictedClose": 441.1044416690216,
-    "pctChange": -0.6521527772473913,
+    "latestClose": 452.8,
+    "predictedClose": 451.82117786200416,
+    "pctChange": -0.2161709668718747,
     "direction": "bearish",
     "bestModel": "Lag-Informed Regression",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "NIKL",
     "name": "Nickel Asia Corporation",
     "sector": "Mining and Oil",
-    "latestClose": 3.51,
-    "predictedClose": 3.5076621497403146,
-    "pctChange": -0.06660542050385006,
+    "latestClose": 3.55,
+    "predictedClose": 3.5474101284521766,
+    "pctChange": -0.07295412810769569,
     "direction": "bearish",
     "bestModel": "ARIMA",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "PGOLD",
     "name": "Puregold Price Club, Inc.",
     "sector": "Services",
-    "latestClose": 40.2,
-    "predictedClose": 40.21824764116329,
-    "pctChange": 0.0453921421972259,
+    "latestClose": 40.1,
+    "predictedClose": 40.107299056465315,
+    "pctChange": 0.0182021358237255,
     "direction": "bullish",
     "bestModel": "ARIMA",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "SCC",
     "name": "Semirara Mining and Power Corporation",
     "sector": "Mining and Oil",
-    "latestClose": 9.03,
-    "predictedClose": 9.03,
+    "latestClose": 10.0,
+    "predictedClose": 10.0,
     "pctChange": 0.0,
     "direction": "bullish",
     "bestModel": "ARIMA",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "SECB",
     "name": "Security Bank Corporation",
     "sector": "Financials",
-    "latestClose": 61.8,
-    "predictedClose": 61.8,
+    "latestClose": 60.9,
+    "predictedClose": 60.9,
     "pctChange": 0.0,
     "direction": "bullish",
     "bestModel": "ARIMA",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "SHLPH",
     "name": "Shell Pilipinas Corporation",
     "sector": "Industrial",
-    "latestClose": 6.7,
-    "predictedClose": 6.7,
+    "latestClose": 6.71,
+    "predictedClose": 6.71,
     "pctChange": 0.0,
     "direction": "bullish",
     "bestModel": "ARIMA",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   },
   {
     "symbol": "SMPH",
     "name": "SM Prime Holdings, Inc.",
     "sector": "Property",
-    "latestClose": 16.56,
-    "predictedClose": 16.597098292905514,
-    "pctChange": 0.22402350788354622,
-    "direction": "bullish",
+    "latestClose": 16.9,
+    "predictedClose": 16.824234397472797,
+    "pctChange": -0.44831717471717164,
+    "direction": "bearish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-03"
+    "forecastDate": "2026-12-04"
   }
 ]
