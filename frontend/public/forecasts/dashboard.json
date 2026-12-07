@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-04T16:02:59.617655+08:00",
-  "forecastDate": "2026-12-07",
-  "lastRunAt": "2026-12-04T16:02:59.617655+08:00",
+  "generatedAt": "2026-12-07T17:32:47.814350+08:00",
+  "forecastDate": "2026-12-09",
+  "lastRunAt": "2026-12-07T17:32:47.814350+08:00",
   "status": "complete",
   "totalCompanies": 15,
   "missingCompanies": [],
@@ -28,30 +28,30 @@
     }
   ],
   "marketSummary": {
-    "gainers": 8,
-    "losers": 3,
+    "gainers": 5,
+    "losers": 6,
     "unchanged": 4
   },
   "topGainer": {
-    "symbol": "SMPH",
-    "name": "SM Prime Holdings, Inc.",
-    "sector": "Property",
-    "latestClose": 16.1,
-    "predictedClose": 16.21868322485478,
-    "pctChange": 0.7371628872967536,
+    "symbol": "BPI",
+    "name": "Bank of the Philippine Islands",
+    "sector": "Financials",
+    "latestClose": 94.3,
+    "predictedClose": 94.84754313800453,
+    "pctChange": 0.5806395949146638,
     "direction": "bullish",
-    "bestModel": "LSTM",
-    "forecastDate": "2026-12-07"
+    "bestModel": "ARIMA",
+    "forecastDate": "2026-12-09"
   },
   "topLoser": {
-    "symbol": "ICT",
-    "name": "International Container Terminal Services, Inc.",
+    "symbol": "PGOLD",
+    "name": "Puregold Price Club, Inc.",
     "sector": "Services",
-    "latestClose": 810.0,
-    "predictedClose": 807.6248375984073,
-    "pctChange": -0.2932299261225507,
+    "latestClose": 41.0,
+    "predictedClose": 40.864967455391664,
+    "pctChange": -0.3293476697764293,
     "direction": "bearish",
-    "bestModel": "LSTM",
-    "forecastDate": "2026-12-07"
+    "bestModel": "ARIMA",
+    "forecastDate": "2026-12-09"
   }
 }
