@@ -1,8 +1,8 @@
 {
   "schemaId": "forecastph.frontend-forecast-bundle",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T17:32:47.814350+08:00",
-  "forecastDate": "2026-12-09",
+  "generatedAt": "2026-12-09T16:03:03.257332+08:00",
+  "forecastDate": "2026-12-10",
   "expectedCompanyCount": 15,
   "documentContracts": {
     "companies": 1,
