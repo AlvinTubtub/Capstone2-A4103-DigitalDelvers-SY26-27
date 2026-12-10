@@ -2,10 +2,10 @@
   "symbol": "MEG",
   "name": "Megaworld Corporation",
   "sector": "Property",
-  "previousClose": 1.95,
-  "predictedClose": 1.948844472204872,
+  "previousClose": 1.97,
+  "predictedClose": 1.968844472204872,
   "pesoChange": -0.001155527795128064,
-  "pctChange": -0.059257835647593037,
+  "pctChange": -0.05865623325523167,
   "direction": "bearish",
   "model": "Lag-Informed Regression",
   "metrics": {
@@ -35,9 +35,9 @@
     }
   },
   "nextClose": {
-    "lag": 1.948844472204872,
-    "arima": 1.9486043102565513,
-    "lstm": 1.9507508762605081
+    "lag": 1.968844472204872,
+    "arima": 1.968589995489952,
+    "lstm": 1.9724689586558477
   },
   "ohlcv": [
     {
@@ -13599,6 +13599,14 @@
       "low": 1.95,
       "close": 1.95,
       "volume": 5437000.0
+    },
+    {
+      "date": "2026-12-10",
+      "open": 1.95,
+      "high": 1.98,
+      "low": 1.95,
+      "close": 1.97,
+      "volume": 936000.0
     }
   ],
   "backtestDates": [
@@ -14029,7 +14037,8 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
   "productionBacktestActual": [
     2.22,
@@ -14085,7 +14094,8 @@
     1.96,
     1.93,
     1.95,
-    1.95
+    1.95,
+    1.97
   ],
   "productionBacktestByModel": {
     "Lag-Informed Regression": [
@@ -14142,6 +14152,7 @@
       2.018844472204872,
       1.958844472204872,
       1.9288444722048719,
+      1.948844472204872,
       1.948844472204872
     ],
     "ARIMA": [
@@ -14198,6 +14209,7 @@
       2.018554208573453,
       1.9585971528732518,
       1.9286186250231507,
+      1.9486043102565513,
       1.9486043102565513
     ],
     "LSTM": [
@@ -14254,7 +14266,8 @@
       2.002565011547063,
       1.9491866546155756,
       1.9218944249837389,
-      1.94405746875123
+      1.94405746875123,
+      1.9507508762605081
     ],
     "Naive baseline": [
       2.18,
@@ -14310,6 +14323,7 @@
       2.02,
       1.96,
       1.93,
+      1.95,
       1.95
     ]
   },
@@ -17823,11 +17837,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "MEG",
+      "originDate": "2026-12-09",
+      "targetDate": "2026-12-10",
+      "actualClose": 1.97,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-05eeb313757742bba863f7942554dfe5f07f301a13e3caaee483991c16cea8e6",
+          "method": "lag_reg",
+          "prediction": 1.948844472204872,
+          "error": -0.021155527795128082,
+          "modelVersion": "backend-from-scratch-v1:3896fea11e019517ce2e5ca3cdf7ea2ec6b35f03137d44f7340f2d4e8a22a1fb",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-09T16:03:01.012150+08:00",
+          "observedAt": "2026-12-10T16:02:42.620720+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-01c28464a62201bba727d28a180c6a28db9a29026b7f0bcf1ee91e2fec4aada0",
+          "method": "arima",
+          "prediction": 1.9486043102565513,
+          "error": -0.02139568974344863,
+          "modelVersion": "backend-from-scratch-v1:7f500a94ce22ea99777f73c96dcf5929f15d4bf5275e779a6500b305e2ebdad6",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-09T16:03:01.012150+08:00",
+          "observedAt": "2026-12-10T16:02:42.620720+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-d4e0f5b406de3fa05062d3c021218b56302f27586f442cc7c41bd7c0e57c7608",
+          "method": "lstm",
+          "prediction": 1.9507508762605081,
+          "error": -0.019249123739491836,
+          "modelVersion": "backend-from-scratch-v1:d6270b4ff43fc573d06382abfda15437feba4e8a30b6014e4b248e2cdfc514af",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-09T16:03:01.012150+08:00",
+          "observedAt": "2026-12-10T16:02:42.620720+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-0e8e4d942fb8f4b0083c51db69b217390e9216876ad8f5ffb51703bc07fb9c0b",
+          "method": "naive",
+          "prediction": 1.95,
+          "error": -0.020000000000000018,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-09T16:03:01.012150+08:00",
+          "observedAt": "2026-12-10T16:02:42.620720+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-10",
-  "dataAsOf": "2026-12-09",
-  "inferenceAt": "2026-12-09T16:03:01.012150+08:00",
+  "forecastDate": "2026-12-11",
+  "dataAsOf": "2026-12-10",
+  "inferenceAt": "2026-12-10T16:02:49.365597+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",
