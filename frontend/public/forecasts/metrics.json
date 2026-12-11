@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T16:02:52.043162+08:00",
-  "forecastDate": "2026-12-11",
-  "lastRunAt": "2026-12-10T16:02:52.043162+08:00",
+  "generatedAt": "2026-12-11T16:02:23.170416+08:00",
+  "forecastDate": "2026-12-14",
+  "lastRunAt": "2026-12-11T16:02:23.170416+08:00",
   "status": "complete",
   "aggregate": {
     "Lag-Informed Regression": {

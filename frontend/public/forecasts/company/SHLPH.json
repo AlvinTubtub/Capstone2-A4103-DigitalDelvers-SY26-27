@@ -2,8 +2,8 @@
   "symbol": "SHLPH",
   "name": "Shell Pilipinas Corporation",
   "sector": "Industrial",
-  "previousClose": 6.51,
-  "predictedClose": 6.51,
+  "previousClose": 6.68,
+  "predictedClose": 6.68,
   "pesoChange": 0.0,
   "pctChange": 0.0,
   "direction": "bullish",
@@ -35,9 +35,9 @@
     }
   },
   "nextClose": {
-    "lag": 6.496677076826983,
-    "arima": 6.51,
-    "lstm": 6.4986614891447045
+    "lag": 6.666677076826983,
+    "arima": 6.68,
+    "lstm": 6.675993063776147
   },
   "ohlcv": [
     {
@@ -13607,6 +13607,14 @@
       "low": 6.4,
       "close": 6.51,
       "volume": 462500.0
+    },
+    {
+      "date": "2026-12-11",
+      "open": 6.52,
+      "high": 6.7,
+      "low": 6.42,
+      "close": 6.68,
+      "volume": 588700.0
     }
   ],
   "backtestDates": [
@@ -14038,7 +14046,8 @@
     "2026-12-04",
     "2026-12-07",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
   "productionBacktestActual": [
     8.1,
@@ -14095,7 +14104,8 @@
     6.6,
     6.7,
     6.45,
-    6.51
+    6.51,
+    6.68
   ],
   "productionBacktestByModel": {
     "Lag-Informed Regression": [
@@ -14153,7 +14163,8 @@
       6.696677076826983,
       6.586677076826983,
       6.686677076826983,
-      6.436677076826983
+      6.436677076826983,
+      6.496677076826983
     ],
     "ARIMA": [
       7.82,
@@ -14210,7 +14221,8 @@
       6.71,
       6.6,
       6.7,
-      6.45
+      6.45,
+      6.51
     ],
     "LSTM": [
       7.805393917165795,
@@ -14267,7 +14279,8 @@
       6.699167847518,
       6.5873249923112915,
       6.691895233765193,
-      6.4354709881719945
+      6.4354709881719945,
+      6.4986614891447045
     ],
     "Naive baseline": [
       7.82,
@@ -14324,7 +14337,8 @@
       6.71,
       6.6,
       6.7,
-      6.45
+      6.45,
+      6.51
     ]
   },
   "productionBacktestProvenance": [
@@ -17902,11 +17916,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "SHLPH",
+      "originDate": "2026-12-10",
+      "targetDate": "2026-12-11",
+      "actualClose": 6.68,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-2a65d37c6aac19f2be033d7c76d7fb2e146eb319ec9ef767f16b824b358adcd8",
+          "method": "lag_reg",
+          "prediction": 6.496677076826983,
+          "error": -0.18332292317301668,
+          "modelVersion": "backend-from-scratch-v1:88176e31efd86c775694ca186d6bc3b42b7118ade46e6ec972bb45fc0916f183",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-10T16:02:51.368845+08:00",
+          "observedAt": "2026-12-11T16:02:16.906245+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-b0924f8897b2ba25e874b4be76dbaadca80a6b9180131b961342ba51333bb4f8",
+          "method": "arima",
+          "prediction": 6.51,
+          "error": -0.16999999999999993,
+          "modelVersion": "backend-from-scratch-v1:751428bba99534f05d844ad5907a09f8b0e04d8f020cd47b66a64fe1f41697b9",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-10T16:02:51.368845+08:00",
+          "observedAt": "2026-12-11T16:02:16.906245+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-33e6ae1254246d65280745a0077ef6c6ecbd9dd96e24b54b54de66949c98d13f",
+          "method": "lstm",
+          "prediction": 6.4986614891447045,
+          "error": -0.18133851085529518,
+          "modelVersion": "backend-from-scratch-v1:321fbcd651aad3dd792d007b375a92798e8dc0acbddb477e4a906873e484e818",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-10T16:02:51.368845+08:00",
+          "observedAt": "2026-12-11T16:02:16.906245+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-ecc58c95b07088dbfd4923d1c1f3f18c647a93b5dc973834732fb989c88187b6",
+          "method": "naive",
+          "prediction": 6.51,
+          "error": -0.16999999999999993,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-10T16:02:51.368845+08:00",
+          "observedAt": "2026-12-11T16:02:16.906245+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-11",
-  "dataAsOf": "2026-12-10",
-  "inferenceAt": "2026-12-10T16:02:51.368845+08:00",
+  "forecastDate": "2026-12-14",
+  "dataAsOf": "2026-12-11",
+  "inferenceAt": "2026-12-11T16:02:22.766641+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",

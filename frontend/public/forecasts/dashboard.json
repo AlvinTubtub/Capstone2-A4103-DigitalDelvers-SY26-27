@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T16:02:52.043162+08:00",
-  "forecastDate": "2026-12-11",
-  "lastRunAt": "2026-12-10T16:02:52.043162+08:00",
+  "generatedAt": "2026-12-11T16:02:23.170416+08:00",
+  "forecastDate": "2026-12-14",
+  "lastRunAt": "2026-12-11T16:02:23.170416+08:00",
   "status": "complete",
   "totalCompanies": 15,
   "missingCompanies": [],
@@ -28,30 +28,30 @@
     }
   ],
   "marketSummary": {
-    "gainers": 3,
-    "losers": 8,
+    "gainers": 7,
+    "losers": 4,
     "unchanged": 4
   },
   "topGainer": {
     "symbol": "ICT",
     "name": "International Container Terminal Services, Inc.",
     "sector": "Services",
-    "latestClose": 816.5,
-    "predictedClose": 822.5241218648642,
-    "pctChange": 0.7377981463397725,
+    "latestClose": 795.0,
+    "predictedClose": 806.180959118794,
+    "pctChange": 1.4064099520495623,
     "direction": "bullish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-11"
+    "forecastDate": "2026-12-14"
   },
   "topLoser": {
-    "symbol": "BPI",
-    "name": "Bank of the Philippine Islands",
-    "sector": "Financials",
-    "latestClose": 97.0,
-    "predictedClose": 96.79419694712502,
-    "pctChange": -0.21216809574740608,
+    "symbol": "SMPH",
+    "name": "SM Prime Holdings, Inc.",
+    "sector": "Property",
+    "latestClose": 16.1,
+    "predictedClose": 16.075718980782973,
+    "pctChange": -0.1508137839566968,
     "direction": "bearish",
-    "bestModel": "ARIMA",
-    "forecastDate": "2026-12-11"
+    "bestModel": "LSTM",
+    "forecastDate": "2026-12-14"
   }
 }

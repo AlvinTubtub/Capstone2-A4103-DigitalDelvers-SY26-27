@@ -2,10 +2,10 @@
   "symbol": "APX",
   "name": "Apex Mining Co., Inc.",
   "sector": "Mining and Oil",
-  "previousClose": 16.52,
-  "predictedClose": 16.530268328145922,
-  "pesoChange": 0.010268328145922823,
-  "pctChange": 0.062156950035852435,
+  "previousClose": 16.3,
+  "predictedClose": 16.30658454465482,
+  "pesoChange": 0.006584544654820945,
+  "pctChange": 0.04039597947742911,
   "direction": "bullish",
   "model": "LSTM",
   "metrics": {
@@ -35,9 +35,9 @@
     }
   },
   "nextClose": {
-    "lag": 16.525178868140785,
-    "arima": 16.514603411518078,
-    "lstm": 16.530268328145922
+    "lag": 16.306927864501624,
+    "arima": 16.301667159663367,
+    "lstm": 16.30658454465482
   },
   "ohlcv": [
     {
@@ -13607,6 +13607,14 @@
       "low": 16.38,
       "close": 16.52,
       "volume": 965300.0
+    },
+    {
+      "date": "2026-12-11",
+      "open": 16.0,
+      "high": 16.3,
+      "low": 15.5,
+      "close": 16.3,
+      "volume": 1491100.0
     }
   ],
   "backtestDates": [
@@ -14038,7 +14046,8 @@
     "2026-12-04",
     "2026-12-07",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
   "productionBacktestActual": [
     17.88,
@@ -14095,7 +14104,8 @@
     16.32,
     16.5,
     16.5,
-    16.52
+    16.52,
+    16.3
   ],
   "productionBacktestByModel": {
     "Lag-Informed Regression": [
@@ -14153,7 +14163,8 @@
       16.267763470078794,
       16.330128867472954,
       16.508177126852406,
-      16.508397382071024
+      16.508397382071024,
+      16.525178868140785
     ],
     "ARIMA": [
       18.140017892939508,
@@ -14210,7 +14221,8 @@
       16.250978744285522,
       16.31218122804508,
       16.490049946018388,
-      16.493016987870835
+      16.493016987870835,
+      16.514603411518078
     ],
     "LSTM": [
       18.173418565736426,
@@ -14267,7 +14279,8 @@
       16.266954891289316,
       16.329943665318094,
       16.514619619977893,
-      16.510958528120003
+      16.510958528120003,
+      16.530268328145922
     ],
     "Naive baseline": [
       18.16,
@@ -14324,7 +14337,8 @@
       16.26,
       16.32,
       16.5,
-      16.5
+      16.5,
+      16.52
     ]
   },
   "productionBacktestProvenance": [
@@ -17902,11 +17916,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "APX",
+      "originDate": "2026-12-10",
+      "targetDate": "2026-12-11",
+      "actualClose": 16.3,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-e3c8695e7ff2f7398e0f58c72d1e330590e23302a8b85a7d52d59ae0f48de2ff",
+          "method": "lag_reg",
+          "prediction": 16.525178868140785,
+          "error": 0.2251788681407838,
+          "modelVersion": "backend-from-scratch-v1:9d68a8641dbe93b2802b512c148e06db0a85cf9d4ba42e7c0995a0daff35b158",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-10T16:02:47.266091+08:00",
+          "observedAt": "2026-12-11T16:02:16.906245+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-67a8d77cee66b50a81d70515d3a1310617cdf4b6f09a9184ab77b49551cc69dd",
+          "method": "arima",
+          "prediction": 16.514603411518078,
+          "error": 0.21460341151807683,
+          "modelVersion": "backend-from-scratch-v1:560a08f48817aa6187c089954fe62c2a0bf7294f8ee189437af977db53b01fe9",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-10T16:02:47.266091+08:00",
+          "observedAt": "2026-12-11T16:02:16.906245+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-254850204b54ec198c11db6c2f9fc4301da467385db8e170df48d41b0e0b4c4d",
+          "method": "lstm",
+          "prediction": 16.530268328145922,
+          "error": 0.23026832814592169,
+          "modelVersion": "backend-from-scratch-v1:1b8b92b4597a2454103ddf6bf487c1ba525923307953b1bbbd3c54686bb657bb",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-10T16:02:47.266091+08:00",
+          "observedAt": "2026-12-11T16:02:16.906245+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-04e8fc7018bc8b7c4c29c3c8b3ab3a4cbda6729fbba751285979feb9dd4e8d50",
+          "method": "naive",
+          "prediction": 16.52,
+          "error": 0.21999999999999886,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "34867053589",
+          "sourceCommit": "8359270bffcd43dd41830a01bb2f4e2d4c527b56",
+          "createdAt": "2026-12-10T16:02:47.266091+08:00",
+          "observedAt": "2026-12-11T16:02:16.906245+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-11",
-  "dataAsOf": "2026-12-10",
-  "inferenceAt": "2026-12-10T16:02:47.266091+08:00",
+  "forecastDate": "2026-12-14",
+  "dataAsOf": "2026-12-11",
+  "inferenceAt": "2026-12-11T16:02:20.296889+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",
