@@ -42,48 +42,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET_BRANCH: ${{ github.ref_name }}
-        run: |
-          found=false
-          while IFS=$'\t' read -r run_id source_commit; do
-            if [ -z "$run_id" ] || [ -z "$source_commit" ]; then
-              continue
-            fi
-            candidate_root="$RUNNER_TEMP/forecastph-artifact-$run_id"
-            mkdir -p "$candidate_root"
-            if ! gh run download "$run_id" \
-              --repo "$GITHUB_REPOSITORY" \
-              --name forecastph-backend-artifacts \
-              --dir "$candidate_root"; then
-              echo "Training run $run_id has no downloadable production artifact; checking older runs."
-              continue
-            fi
-            if python -m scripts.validate_production_artifacts \
-              --artifacts-root "$candidate_root" \
-              --expected-run-id "$run_id" \
-              --expected-source-commit "$source_commit" \
-              --expected-source-branch "$TARGET_BRANCH" \
-              --verbose; then
-              echo "artifact_root=$candidate_root" >> "$GITHUB_OUTPUT"
-              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-              echo "source_commit=$source_commit" >> "$GITHUB_OUTPUT"
-              found=true
-              break
-            fi
-            echo "Training run $run_id did not contain a valid Phase 14 package; checking older runs."
-          done < <(
-            gh run list \
-              --repo "$GITHUB_REPOSITORY" \
-              --workflow train_models.yml \
-              --branch "$TARGET_BRANCH" \
-              --status success \
-              --limit 50 \
-              --json databaseId,headSha \
-              --jq '.[] | [.databaseId, .headSha] | @tsv'
-          )
-          if [ "$found" != true ]; then
-            echo "No valid Phase 14 production model artifact exists. Run PSE Fresh Model Training manually first." >&2
-            exit 1
-          fi
+        run: bash scripts/locate_production_artifact.sh
 
       - name: Restore verified production artifact layout
         working-directory: backend

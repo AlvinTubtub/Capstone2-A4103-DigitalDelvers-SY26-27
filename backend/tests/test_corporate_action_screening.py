@@ -103,6 +103,7 @@ def test_script_copy_sha_and_metadata_corruption(tmp_path: Path) -> None:
         screening.validate_screening_package(copy)
 
 
+@pytest.mark.offline_research
 def test_deterministic_evidence_and_no_local_paths() -> None:
     first = screening._build_evidence(screening.FORMAL_ROOT)
     second = screening._build_evidence(screening.FORMAL_ROOT)

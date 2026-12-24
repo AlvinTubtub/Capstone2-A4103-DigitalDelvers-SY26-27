@@ -1,0 +1,48 @@
+name: Renew verified production model package
+
+# GitHub public-repository artifacts expire after 90 days. Keep the approved
+# quarterly training cadence; refresh the storage lifetime of identical,
+# previously validated bytes rather than fit another model.
+on:
+  schedule:
+    - cron: "0 1 1 * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: pse-pipeline
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        working-directory: backend
+        run: python -m pip install -r requirements.txt
+      - name: Locate latest valid Phase 14 training artifact or renewal
+        id: production_artifact
+        working-directory: backend
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: bash scripts/locate_production_artifact.sh
+      - name: Re-upload the verified unchanged model package
+        uses: actions/upload-artifact@v4
+        with:
+          name: forecastph-backend-artifacts
+          path: ${{ steps.production_artifact.outputs.artifact_root }}/
+          if-no-files-found: error
+          retention-days: 90
