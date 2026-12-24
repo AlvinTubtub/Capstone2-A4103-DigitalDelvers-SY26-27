@@ -11,6 +11,9 @@ from pathlib import Path
 
 import pytest
 
+# This independent frozen-evidence suite needs the archived formal/supplementary runs.
+pytestmark = pytest.mark.offline_research
+
 from config.companies import COMPANIES
 from scripts import export_research_results as exporter
 from scripts.export_research_results import (
@@ -1069,6 +1072,9 @@ def test_publication_preserves_existing_research_index(
     destination.mkdir()
     readme = b"# Existing research index\n"
     (destination / "README.md").write_bytes(readme)
+    for name in ("system_testing", "uat"):
+        (destination / name).mkdir()
+        (destination / name / "evidence.txt").write_bytes(name.encode())
     frozen = load_frozen_formal_scope()
     predictions, scopes = build_frozen_formal_rows(frozen)
     publish_research_rows(
@@ -1079,6 +1085,8 @@ def test_publication_preserves_existing_research_index(
         output_dir=destination,
     )
     assert (destination / "README.md").read_bytes() == readme
+    for name in ("system_testing", "uat"):
+        assert (destination / name / "evidence.txt").read_bytes() == name.encode()
     assert (destination / "holdout_predictions.csv").is_file()
     assert (destination / "formal_scope.csv").is_file()
 

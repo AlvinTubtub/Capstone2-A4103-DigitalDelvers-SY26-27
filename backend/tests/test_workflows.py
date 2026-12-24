@@ -33,13 +33,16 @@ def test_training_workflow_has_fresh_fail_closed_sequence() -> None:
     required_in_order = (
         "actions/checkout@v4",
         "actions/setup-python@v5",
-        "python -m pytest -q",
+        'python -m pytest -q --strict-markers -m "not offline_research"',
         "clean imports: PASS",
+        "python -m scripts.update_eod --verbose",
         "python -m scripts.validate_raw --all --verbose",
+        "python -m scripts.update_forecast_ledger --resolve-outcomes --all --verbose",
         "python -m scripts.train_all --all --fresh --verbose",
         "--skip-manifest",
         "python -m scripts.validate_frontend_forecasts --verbose",
         "--create-manifest",
+        "python -m scripts.update_forecast_ledger --issue-forecasts --all --verbose",
         "actions/upload-artifact@v4",
         "git add -- frontend/public/forecasts",
     )
@@ -51,6 +54,9 @@ def test_training_workflow_has_fresh_fail_closed_sequence() -> None:
     assert "timeout-minutes: 360" in text
     assert "name: forecastph-backend-artifacts" in text
     assert "backend/artifacts/production_manifest.json" in text
+    assert "recover_operational_data:" in text
+    assert "default: false" in text
+    assert "git add -- backend/data/raw backend/data/forecast_ledger/events.jsonl" in text
 
 
 def test_daily_workflow_validates_before_ingestion_and_never_trains() -> None:
@@ -73,14 +79,14 @@ def test_daily_workflow_validates_before_ingestion_and_never_trains() -> None:
 
     assert positions == sorted(positions)
     assert "train_all.py" not in text
-    assert "--workflow train_models.yml" in text
-    assert '--branch "$TARGET_BRANCH"' in text
-    assert "--status success" in text
-    assert "--expected-run-id" in text
-    assert (
-        "No valid Phase 14 production model artifact exists. "
-        "Run PSE Fresh Model Training manually first."
-    ) in text
+    assert "bash scripts/locate_production_artifact.sh" in text
+    locator = (REPOSITORY_ROOT / "backend/scripts/locate_production_artifact.sh").read_text()
+    assert "select_from_workflow train_models.yml" in locator
+    assert "select_from_workflow renew_production_artifact.yml" in locator
+    assert '--branch "$TARGET_BRANCH"' in locator
+    assert "--status success" in locator
+    assert "--expected-run-id" in locator
+    assert "No valid Phase 14 production model artifact exists." in locator
     assert "steps.ingestion.outputs.raw_changed == 'true'" in text
     assert "repository_dispatch:" in text
     assert "types: [update-pse-data]" in text
@@ -93,3 +99,14 @@ def test_workflows_have_no_legacy_backend_references() -> None:
 
     assert all(reference not in combined for reference in FORBIDDEN_LEGACY_REFERENCES)
     assert "python scripts/" not in combined
+
+
+
+def test_renewal_keeps_original_identity_without_training_or_writes() -> None:
+    text = workflow("renew_production_artifact.yml")
+    assert 'cron: "0 1 1 * *"' in text
+    assert "bash scripts/locate_production_artifact.sh" in text
+    assert "retention-days: 90" in text
+    assert "contents: read" in text
+    assert "contents: write" not in text
+    assert "train_all" not in text and "git push" not in text

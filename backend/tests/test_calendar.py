@@ -60,3 +60,9 @@ def test_cli_emergency_closure_preserves_configured_closures() -> None:
 
 def test_special_working_holiday_is_not_a_closure() -> None:
     assert PSETradingCalendar().is_trading_day(date(2026, 2, 25))
+
+
+
+def test_confirmed_year_end_2026_closures() -> None:
+    calendar = PSETradingCalendar()
+    assert calendar.next_trading_day(date(2026, 12, 29)) == date(2027, 1, 4)

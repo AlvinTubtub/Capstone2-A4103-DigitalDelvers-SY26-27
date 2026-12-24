@@ -54,12 +54,15 @@ def report_url(report_date: date, *, base_url: str = DEFAULT_INGESTION_SETTINGS.
 def report_sources(
     report_date: date, *, settings: IngestionSettings
 ) -> tuple[tuple[str, str], ...]:
-    """Return the primary report and the official archive copy in lookup order."""
+    """Return known official report paths in lookup order."""
 
     archive_path = report_date.strftime("%Y/%m/stockQuotes_%m%d%Y.pdf")
+    archive_base = settings.archive_base_url.rstrip("/")
+    dated_path = report_date.strftime("%Y/%m/%B-%d-%Y-EOD.pdf")
     return (
         ("primary", report_url(report_date, base_url=settings.base_url)),
-        ("archive", f"{settings.archive_base_url.rstrip('/')}/{archive_path}"),
+        ("archive", f"{archive_base}/{archive_path}"),
+        ("dated_archive", f"{archive_base}/{dated_path}"),
     )
 
 

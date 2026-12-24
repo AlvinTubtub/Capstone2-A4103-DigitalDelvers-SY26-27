@@ -20,6 +20,7 @@ from src.ingestion.downloader import (
     download_reports,
     report_filename,
     report_url,
+    report_sources,
 )
 from src.ingestion.merger import RawMergeError, merge_symbol, validate_raw_file
 from src.ingestion.parser import (
@@ -213,7 +214,30 @@ def test_ingestion_uses_first_available_source(
         assert f"source=archive url={INCIDENT_ARCHIVE_URL}" in caplog.text
 
 
-def test_both_sources_404_on_latest_trading_day_is_no_update(tmp_path: Path) -> None:
+def test_dated_archive_source_recovers_december_22(tmp_path: Path, readable_pdf) -> None:
+    settings = _settings(tmp_path)
+    day = date(2026, 12, 22)
+    exact_url = (
+        "https://documents.pse.com.ph/wp-content/uploads/sites/15/2026/12/"
+        "December-22-2026-EOD.pdf"
+    )
+    checked = []
+
+    def fetcher(url: str, _timeout: float) -> FetchResponse:
+        checked.append(url)
+        return FetchResponse(200, b"%PDF-December 22, 2026") if url == exact_url else FetchResponse(404, b"")
+
+    status, path, message = download_one(day, settings=settings, fetcher=fetcher)
+    assert checked == [
+        report_url(day),
+        "https://documents.pse.com.ph/wp-content/uploads/sites/15/2026/12/stockQuotes_12222026.pdf",
+        exact_url,
+    ]
+    assert status == "downloaded" and path is not None and message is None
+    assert path.name == "2026-12-22-EOD.pdf"
+
+
+def test_all_sources_404_on_latest_trading_day_is_no_update(tmp_path: Path) -> None:
     settings = _settings(tmp_path)
     raw = settings.raw_dir / "BPI.csv"
     original = _write_raw(raw)
@@ -232,7 +256,7 @@ def test_both_sources_404_on_latest_trading_day_is_no_update(tmp_path: Path) -> 
         ),
     )
 
-    assert checked == [INCIDENT_PRIMARY_URL, INCIDENT_ARCHIVE_URL]
+    assert checked == [url for _, url in report_sources(INCIDENT_DATE, settings=settings)]
     assert result.successful
     assert result.unpublished_dates == [INCIDENT_DATE]
     assert result.validation_status == "not_required_no_published_reports"
@@ -305,7 +329,7 @@ def test_missing_earlier_session_blocks_later_raw_updates(
         download_function=partial(download_reports, fetcher=fetcher),
     )
 
-    assert checked == [INCIDENT_PRIMARY_URL, INCIDENT_ARCHIVE_URL, later_url]
+    assert checked == [url for _, url in report_sources(INCIDENT_DATE, settings=settings)] + [later_url]
     assert not result.successful
     assert result.validation_status == "failed"
     assert result.rows_added == 0
@@ -389,6 +413,7 @@ def test_trailing_404_does_not_block_available_report_and_skips_closures(
         report_url(friday),
         report_url(tuesday),
         "https://documents.pse.com.ph/wp-content/uploads/sites/15/2026/11/stockQuotes_11032026.pdf",
+        "https://documents.pse.com.ph/wp-content/uploads/sites/15/2026/11/November-03-2026-EOD.pdf",
     ]
     assert result.successful
     assert result.unpublished_dates == [tuesday]

@@ -72,6 +72,8 @@ DEFAULT_SUPPLEMENTARY_RUNS_ROOT = (
     SETTINGS.artifacts_dir / "evaluations" / "supplementary-runs"
 )
 DEFAULT_OUTPUT_DIR = BACKEND_ROOT / "research-result"
+# Separate, committed acceptance/system evidence is not part of the hashed CSV package.
+INDEPENDENT_EVIDENCE_DIRS = frozenset({"system_testing", "uat"})
 
 CONFIGURATION_COLUMNS: Final[tuple[str, ...]] = (
     "symbol",
@@ -2285,12 +2287,16 @@ def _load_substantive_csvs(
         raise ResearchResultExportError(
             f"Research-result directory is missing: {directory}"
         )
-    allowed = set(SUBSTANTIVE_FILE_ORDER) | {"results_manifest.csv", "README.md", "corporate_action_screening"}
+    allowed = set(SUBSTANTIVE_FILE_ORDER) | {"results_manifest.csv", "README.md", "corporate_action_screening"} | INDEPENDENT_EVIDENCE_DIRS
     unexpected = {item.name for item in directory.iterdir()} - allowed
     if unexpected:
         raise ResearchResultExportError(
             f"Research-result directory contains unexpected files: {sorted(unexpected)}"
         )
+    for name in INDEPENDENT_EVIDENCE_DIRS:
+        item = directory / name
+        if item.exists() and (not item.is_dir() or item.is_symlink()):
+            raise ResearchResultExportError(f"Independent evidence must be a directory: {name}")
     supporting = directory / "corporate_action_screening"
     if supporting.exists():
         try:
@@ -3241,7 +3247,7 @@ def publish_research_rows(
         if not destination.is_dir():
             raise ResearchResultExportError("Research-result output path is not a directory")
         unexpected = {item.name for item in destination.iterdir()} - (
-            set(SUBSTANTIVE_FILE_ORDER) | {"results_manifest.csv", "README.md", "corporate_action_screening"}
+            set(SUBSTANTIVE_FILE_ORDER) | {"results_manifest.csv", "README.md", "corporate_action_screening"} | INDEPENDENT_EVIDENCE_DIRS
         )
         if unexpected:
             raise ResearchResultExportError(
@@ -3322,6 +3328,12 @@ def publish_research_rows(
 
             validate_screening_package(supporting)
             shutil.copytree(supporting, staging / supporting.name)
+        for name in sorted(INDEPENDENT_EVIDENCE_DIRS):
+            item = destination / name
+            if item.exists():
+                if not item.is_dir() or item.is_symlink():
+                    raise ResearchResultExportError(f"Independent evidence must be a directory: {name}")
+                shutil.copytree(item, staging / name)
         for name, payload in payloads.items():
             target = staging / name
             target.write_bytes(payload)

@@ -5,7 +5,13 @@ on:
     # GitHub cron uses UTC: 00:00 UTC is 08:00 Philippine Time (UTC+8).
     # Run quarterly on February, May, August, and November 28.
     - cron: "0 0 28 2,5,8,11 *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      recover_operational_data:
+        description: "Recover official EOD history and ledger before fresh training"
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: pse-pipeline
@@ -37,9 +43,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Run backend test suite
+      - name: Run operational backend test suite
         working-directory: backend
-        run: python -m pytest -q
+        # Full offline research audit remains available with the immutable archives restored.
+        # Those archives are intentionally excluded from the Git checkout.
+        run: python -m pytest -q --strict-markers -m "not offline_research"
 
       - name: Verify clean backend imports
         working-directory: backend
@@ -55,9 +63,19 @@ jobs:
           print("clean imports: PASS")
           PY
 
+      - name: Recover missing official EOD history (manual recovery only)
+        if: github.event_name == 'workflow_dispatch' && inputs.recover_operational_data
+        working-directory: backend
+        run: python -m scripts.update_eod --verbose
+
       - name: Validate raw OHLCV inputs
         working-directory: backend
         run: python -m scripts.validate_raw --all --verbose
+
+      - name: Resolve exact pending forecast outcomes (manual recovery only)
+        if: github.event_name == 'workflow_dispatch' && inputs.recover_operational_data
+        working-directory: backend
+        run: python -m scripts.update_forecast_ledger --resolve-outcomes --all --verbose
 
       - name: Run complete fresh training lifecycle
         working-directory: backend
@@ -88,6 +106,13 @@ jobs:
             --require-current-data \
             --verbose
 
+      - name: Issue only current prospective forecasts (manual recovery only)
+        if: github.event_name == 'workflow_dispatch' && inputs.recover_operational_data
+        working-directory: backend
+        run: |
+          python -m scripts.update_forecast_ledger --issue-forecasts --all --verbose
+          python -m scripts.update_forecast_ledger --report-drift --all --verbose
+
       - name: Upload verified production artifact package
         uses: actions/upload-artifact@v4
         with:
@@ -100,10 +125,15 @@ jobs:
           retention-days: 90
 
       - name: Commit frontend forecast data if changed
+        env:
+          RECOVER_OPERATIONAL_DATA: ${{ github.event_name == 'workflow_dispatch' && inputs.recover_operational_data }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -- frontend/public/forecasts
+          if [ "$RECOVER_OPERATIONAL_DATA" = "true" ]; then
+            git add -- backend/data/raw backend/data/forecast_ledger/events.jsonl
+          fi
           if git diff --cached --quiet; then
             echo "No frontend forecast changes to commit."
           else

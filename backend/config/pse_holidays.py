@@ -165,6 +165,8 @@ PSE_CLOSURE_ISO_DATES = (
     "2026-12-25",
     "2026-12-30",
     "2026-12-31",
+    # 2027 New Year closure: PSE Circular CN-2026-0059 (Nov. 23, 2026).
+    "2027-01-01",
 )
 
 
