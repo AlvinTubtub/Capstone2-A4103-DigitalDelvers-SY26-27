@@ -11,6 +11,8 @@ import pytest
 
 from config.companies import COMPANIES
 from config.model_config import ModelConfig, ModelId
+from src.data.calendar import PSETradingCalendar
+from src.data.loader import load_company_history
 from src.data.split import build_company_evaluation_plan
 from src.data.validator import OhlcvRecord
 from src.evaluation.evaluator import ModelPredictionOutput, evaluate_prediction_outputs
@@ -22,9 +24,11 @@ from src.export.frontend_exporter import (
     FrontendExportError,
     export_frontend_forecasts,
 )
+from src.export.formal_display import load_formal_display_snapshot
 from src.export.production_history import (
     ProductionHistoryPoint,
     ProductionModelEvidence,
+    load_resolved_production_history,
 )
 from src.export.schemas import (
     DOCUMENT_CONTRACT_VERSIONS,
@@ -37,6 +41,7 @@ from src.export.schemas import (
     PRINCIPAL_MODEL_IDS,
     validate_document,
 )
+from src.export.validation import validate_frontend_forecasts
 from src.inference.next_day import CompanyNextDayForecast, NextDayPrediction
 
 
@@ -63,12 +68,19 @@ def synthetic_records(symbol_index: int, count: int = 80) -> tuple[OhlcvRecord, 
     return tuple(records)
 
 
-def company_source(symbol: str, symbol_index: int) -> CompanyFrontendArtifacts:
-    records = synthetic_records(symbol_index)
+def company_source(
+    symbol: str,
+    symbol_index: int,
+    *,
+    records: tuple[OhlcvRecord, ...] | None = None,
+) -> CompanyFrontendArtifacts:
+    use_repository_data = records is not None
+    if records is None:
+        records = synthetic_records(symbol_index)
     plan = build_company_evaluation_plan(
         symbol,
         records,
-        model_config=ModelConfig(evaluation_proportion=0.8),
+        model_config=ModelConfig() if use_repository_data else ModelConfig(evaluation_proportion=0.8),
     )
     actual = tuple(pair.actual_close for pair in plan.evaluation_pairs)
     evaluation = evaluate_prediction_outputs(
@@ -106,6 +118,15 @@ def company_source(symbol: str, symbol_index: int) -> CompanyFrontendArtifacts:
         ModelId.ARIMA: direction + 0.25,
         ModelId.LSTM: direction - 0.25,
     }
+    if use_repository_data:
+        forecast_for = PSETradingCalendar().next_trading_day(origin.trading_date)
+        inference_at = datetime.combine(
+            origin.trading_date, inference_at.timetz()
+        )
+        # Deterministic test-only predictions scaled to the actual price.
+        adjustments = {
+            model: origin.close * delta / 100 for model, delta in adjustments.items()
+        }
     predictions = tuple(
         NextDayPrediction(
             symbol=symbol,
@@ -694,3 +715,57 @@ def test_publish_failure_rolls_back_every_replaced_file(
     assert not (output_root / "manifest.json").exists()
     assert not (output_root / "latest.json").exists()
     assert not any(output_root.parent.glob(".forecast-export-*"))
+
+
+def test_fresh_export_preserves_frozen_cutoff_with_current_raw_and_ledger(
+    tmp_path: Path,
+) -> None:
+    """Exercise the real frozen files with a later rolling evaluation, without training."""
+    snapshot = load_formal_display_snapshot()
+    sources = tuple(
+        company_source(
+            company.symbol, index, records=load_company_history(company.symbol)
+        )
+        for index, company in enumerate(COMPANIES)
+    )
+    assert all(
+        source.evaluation.backtest.target_dates[-1] > snapshot.formal_end_date
+        for source in sources
+    )
+    run_at = max(
+        prediction.inference_at
+        for source in sources
+        for prediction in source.next_day_forecast.predictions
+    )
+    bundle = FrontendExportBundle(
+        companies=sources, generated_at=run_at, last_run_at=run_at
+    )
+    output_root = tmp_path / "forecasts"
+    export_frontend_forecasts(bundle, output_root=output_root)
+    assert len(validate_frontend_forecasts(output_root)) == 5 + 2 * len(COMPANIES)
+
+    # Verify independently that the complete resolved operational history survives
+    # the rolling evaluation, while the original formal evidence is unchanged.
+    cutoffs = {source.symbol: snapshot.formal_end_date for source in sources}
+    resolved = load_resolved_production_history(formal_cutoffs=cutoffs)
+    bridge_target = PSETradingCalendar().next_trading_day(snapshot.formal_end_date)
+    metrics = load_json(output_root / "metrics.json")
+    assert all(metrics[key] == value for key, value in snapshot.static_metrics().items())
+    for source in sources:
+        detail = load_json(output_root / "company" / f"{source.symbol}.json")
+        assert all(
+            detail[key] == value for key, value in snapshot.company(source.symbol).items()
+        )
+        expected_dates = [
+            bridge_target.isoformat(),
+            *(point.target_date.isoformat() for point in resolved[source.symbol]),
+        ]
+        assert len(expected_dates) > 1
+        assert detail["productionBacktestDates"] == expected_dates
+        assert detail["productionBacktestProvenance"][0]["source"] == "post_formal_backfill"
+        assert all(
+            point["source"] == "prospective"
+            for point in detail["productionBacktestProvenance"][1:]
+        )
+        assert detail["dataAsOf"] == source.records[-1].trading_date.isoformat()
+        assert detail["forecastDate"] == source.next_day_forecast.forecast_for.isoformat()

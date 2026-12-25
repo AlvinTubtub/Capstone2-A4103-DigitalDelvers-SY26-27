@@ -722,8 +722,20 @@ def export_frontend_forecasts(
 ) -> FrontendExportResult:
     """Validate, stage, and atomically replace all operational frontend files."""
 
+    formal_snapshot = (
+        load_formal_display_snapshot(formal_display_path)
+        if formal_display_path is not None
+        else None
+    )
+    # Fresh training advances the rolling evaluation, not the frozen research
+    # boundary. Both the historical bridge and prospective ledger must use the
+    # same boundary as the formal evidence actually displayed on the frontend.
     formal_cutoffs = {
-        source.symbol: source.evaluation.backtest.target_dates[-1]
+        source.symbol: (
+            formal_snapshot.formal_end_date
+            if formal_snapshot is not None
+            else source.evaluation.backtest.target_dates[-1]
+        )
         for source in bundle.companies
     }
     prospective_history = (
@@ -748,11 +760,6 @@ def export_frontend_forecasts(
     production_history = combine_post_formal_history(
         backfill_history,
         prospective_history,
-    )
-    formal_snapshot = (
-        load_formal_display_snapshot(formal_display_path)
-        if formal_display_path is not None
-        else None
     )
     payloads = build_frontend_payloads(
         bundle,
