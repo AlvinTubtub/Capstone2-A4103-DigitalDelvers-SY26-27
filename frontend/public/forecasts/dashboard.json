@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T16:02:23.170416+08:00",
-  "forecastDate": "2026-12-14",
-  "lastRunAt": "2026-12-11T16:02:23.170416+08:00",
+  "generatedAt": "2026-12-25T11:54:14.682043+08:00",
+  "forecastDate": "2026-12-28",
+  "lastRunAt": "2026-12-25T11:54:14.682043+08:00",
   "status": "complete",
   "totalCompanies": 15,
   "missingCompanies": [],
@@ -28,30 +28,30 @@
     }
   ],
   "marketSummary": {
-    "gainers": 7,
-    "losers": 4,
+    "gainers": 1,
+    "losers": 10,
     "unchanged": 4
   },
   "topGainer": {
-    "symbol": "ICT",
-    "name": "International Container Terminal Services, Inc.",
-    "sector": "Services",
-    "latestClose": 795.0,
-    "predictedClose": 806.180959118794,
-    "pctChange": 1.4064099520495623,
+    "symbol": "APX",
+    "name": "Apex Mining Co., Inc.",
+    "sector": "Mining and Oil",
+    "latestClose": 15.92,
+    "predictedClose": 15.929598400929631,
+    "pctChange": 0.06029146312582455,
     "direction": "bullish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-14"
+    "forecastDate": "2026-12-28"
   },
   "topLoser": {
     "symbol": "SMPH",
     "name": "SM Prime Holdings, Inc.",
     "sector": "Property",
-    "latestClose": 16.1,
-    "predictedClose": 16.075718980782973,
-    "pctChange": -0.1508137839566968,
+    "latestClose": 17.0,
+    "predictedClose": 16.823993836796454,
+    "pctChange": -1.035330371785564,
     "direction": "bearish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-14"
+    "forecastDate": "2026-12-28"
   }
 }
