@@ -38,6 +38,7 @@ def test_training_workflow_has_fresh_fail_closed_sequence() -> None:
         "python -m scripts.update_eod --verbose",
         "python -m scripts.validate_raw --all --verbose",
         "python -m scripts.update_forecast_ledger --resolve-outcomes --all --verbose",
+        "tests/test_frontend_exporter.py::test_fresh_export_preserves_frozen_cutoff_with_current_raw_and_ledger",
         "python -m scripts.train_all --all --fresh --verbose",
         "--skip-manifest",
         "python -m scripts.validate_frontend_forecasts --verbose",
