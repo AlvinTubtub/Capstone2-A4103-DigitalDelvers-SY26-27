@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T17:32:57.496313+08:00",
-  "forecastDate": "2026-12-29",
-  "lastRunAt": "2026-12-28T17:32:57.496313+08:00",
+  "generatedAt": "2026-12-29T16:03:05.410805+08:00",
+  "forecastDate": "2027-01-04",
+  "lastRunAt": "2026-12-29T16:03:05.410805+08:00",
   "status": "complete",
   "totalCompanies": 15,
   "missingCompanies": [],
@@ -33,25 +33,25 @@
     "unchanged": 4
   },
   "topGainer": {
-    "symbol": "ICT",
-    "name": "International Container Terminal Services, Inc.",
+    "symbol": "PGOLD",
+    "name": "Puregold Price Club, Inc.",
     "sector": "Services",
-    "latestClose": 790.0,
-    "predictedClose": 791.6610648339753,
-    "pctChange": 0.21026137138927523,
+    "latestClose": 40.1,
+    "predictedClose": 40.144622597599486,
+    "pctChange": 0.11127829825307967,
     "direction": "bullish",
-    "bestModel": "LSTM",
-    "forecastDate": "2026-12-29"
+    "bestModel": "ARIMA",
+    "forecastDate": "2027-01-04"
   },
   "topLoser": {
     "symbol": "SMPH",
     "name": "SM Prime Holdings, Inc.",
     "sector": "Property",
-    "latestClose": 17.5,
-    "predictedClose": 17.28531364506711,
-    "pctChange": -1.2267791710450888,
+    "latestClose": 17.8,
+    "predictedClose": 17.600256414585367,
+    "pctChange": -1.1221549742395163,
     "direction": "bearish",
     "bestModel": "LSTM",
-    "forecastDate": "2026-12-29"
+    "forecastDate": "2027-01-04"
   }
 }

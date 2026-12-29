@@ -2,8 +2,8 @@
   "symbol": "SECB",
   "name": "Security Bank Corporation",
   "sector": "Financials",
-  "previousClose": 60.75,
-  "predictedClose": 60.75,
+  "previousClose": 61.0,
+  "predictedClose": 61.0,
   "pesoChange": 0.0,
   "pctChange": 0.0,
   "direction": "bullish",
@@ -35,9 +35,9 @@
     }
   },
   "nextClose": {
-    "lag": 60.68408138839018,
-    "arima": 60.75,
-    "lstm": 60.74212539849716
+    "lag": 60.93408138839018,
+    "arima": 61.0,
+    "lstm": 60.982027914254246
   },
   "ohlcv": [
     {
@@ -13687,6 +13687,14 @@
       "low": 60.75,
       "close": 60.75,
       "volume": 165220.0
+    },
+    {
+      "date": "2026-12-29",
+      "open": 60.75,
+      "high": 61.15,
+      "low": 60.75,
+      "close": 61.0,
+      "volume": 101630.0
     }
   ],
   "backtestDates": [
@@ -14121,7 +14129,8 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29"
   ],
   "productionBacktestActual": [
     64.0,
@@ -14181,7 +14190,8 @@
     60.2,
     60.0,
     60.15,
-    60.75
+    60.75,
+    61.0
   ],
   "productionBacktestByModel": {
     "Lag-Informed Regression": [
@@ -14242,6 +14252,7 @@
       59.63294815740163,
       60.13294815740163,
       59.932948157401626,
+      60.68408138839018,
       60.68408138839018
     ],
     "ARIMA": [
@@ -14302,6 +14313,7 @@
       59.7,
       60.2,
       60.0,
+      60.75,
       60.75
     ],
     "LSTM": [
@@ -14362,7 +14374,8 @@
       59.66309580935716,
       60.22404110020099,
       59.93967089822417,
-      60.748547353683634
+      60.748547353683634,
+      60.74212539849716
     ],
     "Naive baseline": [
       63.55,
@@ -14422,6 +14435,7 @@
       59.7,
       60.2,
       60.0,
+      60.75,
       60.75
     ]
   },
@@ -18195,11 +18209,76 @@
           "artifactTrainedThrough": null
         }
       }
+    },
+    {
+      "source": "prospective",
+      "symbol": "SECB",
+      "originDate": "2026-12-28",
+      "targetDate": "2026-12-29",
+      "actualClose": 61.0,
+      "models": {
+        "Lag-Informed Regression": {
+          "forecastId": "forecastph-v1-5330f18a073444a9cea95b9ac5e6809639a23a1f1db62a3595000c29b90a22df",
+          "method": "lag_reg",
+          "prediction": 60.68408138839018,
+          "error": -0.31591861160981694,
+          "modelVersion": "backend-from-scratch-v1:3c8d7d7429756f5a81037e841f689a48b1ebbbe784c3b15fb5ad875d8cd2a3dc",
+          "productionRunId": "51705020477",
+          "sourceCommit": "1e2800031ee86da84b935474fc315057ddc579de",
+          "createdAt": "2026-12-28T17:32:57.331247+08:00",
+          "observedAt": "2026-12-29T16:03:00.273788+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "ARIMA": {
+          "forecastId": "forecastph-v1-02941f0c27234d8282602d7ff832310ec127a24dccfdfb43103f974feb475c29",
+          "method": "arima",
+          "prediction": 60.75,
+          "error": -0.25,
+          "modelVersion": "backend-from-scratch-v1:14fb73eba1b98249f9e03336a93d3b5edb3204a4127ba091f8168c49507cae6f",
+          "productionRunId": "51705020477",
+          "sourceCommit": "1e2800031ee86da84b935474fc315057ddc579de",
+          "createdAt": "2026-12-28T17:32:57.331247+08:00",
+          "observedAt": "2026-12-29T16:03:00.273788+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "LSTM": {
+          "forecastId": "forecastph-v1-686b0117a19e43adb3994d1065d28d547123a3e41ae39753c4ac5b7a35c4410a",
+          "method": "lstm",
+          "prediction": 60.74212539849716,
+          "error": -0.25787460150284147,
+          "modelVersion": "backend-from-scratch-v1:c8baf8b0cc9d2c1ca50600d769358db328b5541c7f1504ac6bcba939f3c1f660",
+          "productionRunId": "51705020477",
+          "sourceCommit": "1e2800031ee86da84b935474fc315057ddc579de",
+          "createdAt": "2026-12-28T17:32:57.331247+08:00",
+          "observedAt": "2026-12-29T16:03:00.273788+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        },
+        "Naive baseline": {
+          "forecastId": "forecastph-v1-749ba3fecaa06606a7f60bd3e26a5683f44c2828409939c8279f8b964712d64e",
+          "method": "naive",
+          "prediction": 60.75,
+          "error": -0.25,
+          "modelVersion": "naive-close-persistence-v1",
+          "productionRunId": "51705020477",
+          "sourceCommit": "1e2800031ee86da84b935474fc315057ddc579de",
+          "createdAt": "2026-12-28T17:32:57.331247+08:00",
+          "observedAt": "2026-12-29T16:03:00.273788+08:00",
+          "artifactSha256": null,
+          "artifactCreatedAt": null,
+          "artifactTrainedThrough": null
+        }
+      }
     }
   ],
-  "forecastDate": "2026-12-29",
-  "dataAsOf": "2026-12-28",
-  "inferenceAt": "2026-12-28T17:32:57.331247+08:00",
+  "forecastDate": "2027-01-04",
+  "dataAsOf": "2026-12-29",
+  "inferenceAt": "2026-12-29T16:03:05.303276+08:00",
   "backtestMethodology": {
     "source": "chronological_out_of_sample_evaluation",
     "alignment": "common_target_date",
